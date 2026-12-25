@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -38,8 +37,7 @@ export default function ResetPasswordPage() {
         const code = url.searchParams.get("code");
 
         if (code) {
-          const { error } =
-            await supabase.auth.exchangeCodeForSession(code);
+          const { error } = await supabase.auth.exchangeCodeForSession(code);
 
           if (error) {
             setIsError(true);
@@ -47,11 +45,7 @@ export default function ResetPasswordPage() {
             return;
           }
 
-          window.history.replaceState(
-            {},
-            "",
-            "/reset-password"
-          );
+          window.history.replaceState({}, "", "/reset-password");
         }
 
         const { data, error } = await supabase.auth.getUser();
@@ -59,7 +53,7 @@ export default function ResetPasswordPage() {
         if (error || !data.user) {
           setIsError(true);
           setMessage(
-            "Your reset link is invalid or expired. Please request a new link."
+            "Your reset link is invalid or expired. Please request a new link.",
           );
           return;
         }
@@ -77,9 +71,7 @@ export default function ResetPasswordPage() {
   }, []);
 
   // Update password
-  async function handleResetPassword(
-    event: FormEvent<HTMLFormElement>
-  ) {
+  async function handleResetPassword(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     setMessage("");
@@ -132,18 +124,12 @@ export default function ResetPasswordPage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#151d31] to-[#282147] flex flex-col text-white">
-
       {/* Header */}
       <header className="w-full max-w-[1320px] mx-auto px-6 py-6 flex justify-between items-center">
-
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-xl font-bold"
-        >
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold">
           <span className="bg-[#6750e8] p-2 rounded-lg">
             <Hexagon size={22} />
           </span>
-
           DeskMind
           <span className="text-[#b7a9ff]">AI</span>
         </Link>
@@ -155,27 +141,16 @@ export default function ResetPasswordPage() {
           <ArrowLeft size={16} />
           Back to home
         </Link>
-
       </header>
 
       {/* Reset Password Section */}
       <section className="flex-1 flex items-center justify-center px-5 py-12">
-
         <div className="w-full max-w-[460px] bg-white/[0.05] border border-white/10 rounded-2xl p-8 sm:p-10 shadow-2xl backdrop-blur-xl">
-
           {/* Icon */}
           <div className="flex justify-center mb-6">
-
             <div className="w-16 h-16 bg-[#6750e8]/20 rounded-2xl flex items-center justify-center text-[#b7a9ff]">
-
-              {success ? (
-                <CheckCircle size={30} />
-              ) : (
-                <Lock size={30} />
-              )}
-
+              {success ? <CheckCircle size={30} /> : <Lock size={30} />}
             </div>
-
           </div>
 
           <h1 className="text-3xl font-bold text-center mb-3">
@@ -195,15 +170,9 @@ export default function ResetPasswordPage() {
           )}
 
           {!checking && validSession && !success && (
-
-            <form
-              onSubmit={handleResetPassword}
-              className="space-y-5"
-            >
-
+            <form onSubmit={handleResetPassword} className="space-y-5">
               {/* New Password */}
               <div>
-
                 <label
                   htmlFor="password"
                   className="block text-sm font-medium mb-2"
@@ -212,7 +181,6 @@ export default function ResetPasswordPage() {
                 </label>
 
                 <div className="relative">
-
                   <Lock
                     size={18}
                     className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
@@ -232,28 +200,23 @@ export default function ResetPasswordPage() {
 
                   <button
                     type="button"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
                   >
-                    {showPassword ? (
-                      <EyeOff size={18} />
-                    ) : (
-                      <Eye size={18} />
-                    )}
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
-
                 </div>
 
                 <p className="text-xs text-slate-400 mt-2">
                   Minimum 8 characters.
                 </p>
-
               </div>
 
               {/* Confirm Password */}
               <div>
-
                 <label
                   htmlFor="confirmPassword"
                   className="block text-sm font-medium mb-2"
@@ -262,7 +225,6 @@ export default function ResetPasswordPage() {
                 </label>
 
                 <div className="relative">
-
                   <Lock
                     size={18}
                     className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
@@ -281,10 +243,12 @@ export default function ResetPasswordPage() {
 
                   <button
                     type="button"
-                    aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
-                    onClick={() =>
-                      setShowConfirmPassword(!showConfirmPassword)
+                    aria-label={
+                      showConfirmPassword
+                        ? "Hide confirm password"
+                        : "Show confirm password"
                     }
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
                   >
                     {showConfirmPassword ? (
@@ -293,9 +257,7 @@ export default function ResetPasswordPage() {
                       <Eye size={18} />
                     )}
                   </button>
-
                 </div>
-
               </div>
 
               <button
@@ -305,14 +267,11 @@ export default function ResetPasswordPage() {
               >
                 {loading ? "Updating..." : "Reset Password"}
               </button>
-
             </form>
-
           )}
 
           {/* Status Message */}
           {message && (
-
             <div
               role={isError ? "alert" : "status"}
               className={`mt-5 rounded-lg border p-4 text-sm ${
@@ -323,11 +282,9 @@ export default function ResetPasswordPage() {
             >
               {message}
             </div>
-
           )}
 
           {success && (
-
             <button
               type="button"
               onClick={() => {
@@ -338,24 +295,19 @@ export default function ResetPasswordPage() {
             >
               Continue to Login
             </button>
-
           )}
 
           {!checking && !validSession && (
-
             <Link
               href="/forgot-password"
               className="block text-center mt-5 bg-[#6750e8] hover:bg-[#7863f2] rounded-lg py-3.5 font-semibold"
             >
               Request New Reset Link
             </Link>
-
           )}
 
           {!success && (
-
             <div className="mt-7 text-center">
-
               <Link
                 href="/login"
                 className="inline-flex items-center gap-2 text-sm text-[#b7a9ff] hover:text-white"
@@ -363,19 +315,25 @@ export default function ResetPasswordPage() {
                 <ArrowLeft size={16} />
                 Back to Login
               </Link>
-
             </div>
-
           )}
-
         </div>
-
       </section>
 
       <footer className="py-6 text-center text-sm text-slate-500">
-        © 2026 DeskMind AI. All rights reserved.
+        <div className="mt-6 border-t border-slate-700 px-4 py-5 text-center text-sm text-slate-400">
+          © 2026{" "}
+          <a
+            href="https://www.aghadiinfotech.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white transition-colors hover:text-violet-400"
+          >
+            Aghadi Infotech
+          </a>
+          . All rights reserved.
+        </div>
       </footer>
-
     </main>
   );
 }

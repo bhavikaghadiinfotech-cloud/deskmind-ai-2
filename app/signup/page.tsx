@@ -4,13 +4,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import {
-  Hexagon,
-  Eye,
-  EyeOff,
-  ArrowLeft,
-  ArrowRight
-} from "lucide-react";
+import { Hexagon, Eye, EyeOff, ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function SignupPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -73,7 +67,7 @@ export default function SignupPage() {
           },
           emailRedirectTo: new URL(
             "/auth/callback",
-            window.location.origin
+            window.location.origin,
           ).toString(),
         },
       });
@@ -94,28 +88,25 @@ export default function SignupPage() {
       setPassword("");
       setConfirmPassword("");
       setMessage(
-        "Check your email for a confirmation link. Open it in the same browser to verify your account."
+        "Check your email for a confirmation link. Open it in the same browser to verify your account.",
       );
     } catch {
       setIsError(true);
       setMessage(
-        "Unable to register right now. Check your connection and Supabase configuration."
+        "Unable to register right now. Check your connection and Supabase configuration.",
       );
     } finally {
       setLoading(false);
     }
   }
 
-
   const inputClass =
     "w-full border border-gray-200 rounded-lg px-4 py-3 text-sm outline-none focus:border-[#6750e8] focus:ring-2 focus:ring-[#6750e8]/20";
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-[#151d31] to-[#282147] flex flex-col text-white">
-
       {/* Header */}
       <header className="w-full max-w-[1320px] mx-auto px-6 py-6 flex justify-between items-center gap-4">
-
         <Link href="/" className="flex items-center gap-2 text-xl font-bold">
           <span className="bg-[#6750e8] p-2 rounded-lg">
             <Hexagon size={22} />
@@ -131,14 +122,11 @@ export default function SignupPage() {
           <ArrowLeft size={16} />
           Back to home
         </Link>
-
       </header>
 
       {/* Signup Card */}
       <section className="flex-1 flex items-center justify-center px-5 py-10">
-
         <div className="w-full max-w-[500px] bg-white text-[#192235] rounded-2xl shadow-2xl p-7 md:p-10">
-
           <h1 className="text-3xl font-bold text-center">
             Create your account
           </h1>
@@ -152,14 +140,14 @@ export default function SignupPage() {
             type="button"
             onClick={() => {
               setIsError(false);
-              setMessage("Google signup will be available after Google authentication setup.");
+              setMessage(
+                "Google signup will be available after Google authentication setup.",
+              );
             }}
             disabled={loading}
             className="w-full border border-gray-200 rounded-lg py-3 flex items-center justify-center gap-3 hover:bg-gray-50 font-medium text-sm"
           >
-            <span className="text-xl font-bold text-blue-500">
-              G
-            </span>
+            <span className="text-xl font-bold text-blue-500">G</span>
             Continue with Google
           </button>
 
@@ -176,7 +164,6 @@ export default function SignupPage() {
             onSubmit={handleSignup}
             aria-busy={loading}
           >
-
             {/* Full Name */}
             <div>
               <label
@@ -266,11 +253,7 @@ export default function SignupPage() {
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500"
                 >
-                  {showPassword ? (
-                    <EyeOff size={18} />
-                  ) : (
-                    <Eye size={18} />
-                  )}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
 
@@ -296,9 +279,7 @@ export default function SignupPage() {
                   autoComplete="new-password"
                   placeholder="Confirm your password"
                   value={confirmPassword}
-                  onChange={(e) =>
-                    setConfirmPassword(e.target.value)
-                  }
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   required
                   className={`${inputClass} pr-12`}
                 />
@@ -310,9 +291,7 @@ export default function SignupPage() {
                       ? "Hide confirm password"
                       : "Show confirm password"
                   }
-                  onClick={() =>
-                    setShowConfirmPassword(!showConfirmPassword)
-                  }
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500"
                 >
                   {showConfirmPassword ? (
@@ -334,21 +313,19 @@ export default function SignupPage() {
                 className="accent-[#6750e8] mt-1"
               />
 
-              <label htmlFor="terms" className="text-sm text-gray-500 leading-relaxed">
+              <label
+                htmlFor="terms"
+                className="text-sm text-gray-500 leading-relaxed"
+              >
                 I agree to the{" "}
-                <Link
-                  href="/terms"
-                  className="text-[#6750e8] font-medium"
-                >
+                <Link href="/terms" className="text-[#6750e8] font-medium">
                   Terms of Service
-                </Link>
-                {" "}and{" "}
-                <Link
-                  href="/privacy"
-                  className="text-[#6750e8] font-medium"
-                >
+                </Link>{" "}
+                and{" "}
+                <Link href="/privacy" className="text-[#6750e8] font-medium">
                   Privacy Policy
-                </Link>.
+                </Link>
+                .
               </label>
             </div>
 
@@ -375,28 +352,33 @@ export default function SignupPage() {
                 {message}
               </p>
             )}
-
           </form>
 
           {/* Login Link */}
           <p className="text-sm text-center text-gray-500 mt-7">
             Already have an account?{" "}
-            <Link
-              href="/login"
-              className="text-[#6750e8] font-semibold"
-            >
+            <Link href="/login" className="text-[#6750e8] font-semibold">
               Log in
             </Link>
           </p>
-
         </div>
       </section>
 
       {/* Footer */}
       <footer className="text-center text-xs text-slate-400 py-6">
-        © 2026 DeskMind AI. All rights reserved.
+        <div className="mt-6 border-t border-slate-700 px-4 py-5 text-center text-sm text-slate-400">
+          © 2026{" "}
+          <a
+            href="https://www.aghadiinfotech.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white transition-colors hover:text-violet-400"
+          >
+            Aghadi Infotech
+          </a>
+          . All rights reserved.
+        </div>
       </footer>
-
     </main>
   );
 }

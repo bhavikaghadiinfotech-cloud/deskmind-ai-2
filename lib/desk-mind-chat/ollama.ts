@@ -17,6 +17,24 @@ export class ChatError extends Error {
   }
 }
 
+// Configure Ollama for local and live server
+function getOllamaChatUrl(): string {
+  const baseUrl =
+    process.env.OLLAMA_BASE_URL?.trim() ||
+    (process.env.NODE_ENV === "development"
+      ? "http://127.0.0.1:11434"
+      : "");
+
+  if (!baseUrl) {
+    throw new ChatError(
+      503,
+      "OLLAMA_BASE_URL is not configured on the server."
+    );
+  }
+
+  return `${baseUrl.replace(/\/+$/, "")}/api/chat`;
+}
+
 // Build exact evidence lines from retrieved documents
 function buildEvidence(matches: Match[]) {
   let id = 1;
@@ -98,6 +116,7 @@ function openingHoursFallback(
   return null;
 }
 
+// Generate AI answer
 export async function generateAnswer(
   agent: ServerAgent,
   question: string,
@@ -121,8 +140,10 @@ export async function generateAnswer(
     unavailable();
 
   try {
+    const OLLAMA_CHAT_URL = getOllamaChatUrl();
+
     const response = await fetch(
-      "http://127.0.0.1:11434/api/chat",
+      OLLAMA_CHAT_URL,
       {
         method: "POST",
 
@@ -173,6 +194,7 @@ Use concise, customer-friendly language.
                 preferences:
                   agent.custom_instructions.slice(0, 1000),
                 question,
+
                 evidence: evidence.map((item) => ({
                   id: item.id,
                   text: item.text,
@@ -220,10 +242,11 @@ Use concise, customer-friendly language.
       }
     );
 
+    // Check installed chat model
     if (response.status === 404) {
       throw new ChatError(
         503,
-        "Local chat model is missing. Run: ollama pull " +
+        "Chat model missing on the Ollama server: " +
           CHAT_MODEL
       );
     }
@@ -231,7 +254,7 @@ Use concise, customer-friendly language.
     if (!response.ok) {
       throw new ChatError(
         502,
-        "Local Ollama request failed."
+        "Ollama chat request failed."
       );
     }
 
@@ -252,6 +275,7 @@ Use concise, customer-friendly language.
       result = JSON.parse(rawAnswer);
     } catch {
       console.log("RAG: Invalid model JSON.");
+
       return fallback();
     }
 
@@ -316,13 +340,15 @@ Use concise, customer-friendly language.
     }
 
     console.error(
-      "Local AI generation failed:",
-      error instanceof Error ? error.name : "Unknown error"
+      "Ollama AI generation failed:",
+      error instanceof Error
+        ? error.name
+        : "Unknown error"
     );
 
     throw new ChatError(
       503,
-      "Unable to connect to the local AI model."
+      "Unable to connect to the Ollama AI server. Check the server configuration."
     );
   }
 }

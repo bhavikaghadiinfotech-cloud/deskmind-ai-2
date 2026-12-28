@@ -20,11 +20,16 @@ function failure(error: unknown) {
 function requireSameOrigin(request: Request) {
   const origin = request.headers.get("origin");
 
-  const allowedOrigin =
-    process.env.DESKMIND_APP_ORIGIN?.trim() ||
-    "http://localhost:3000";
+  const allowedOrigins = [
+    "https://deskmind-ai-2.onrender.com"
+  ];
 
-  if (!origin || origin !== allowedOrigin) {
+  if (process.env.NODE_ENV === "development") {
+    allowedOrigins.push("http://localhost:3000");
+    allowedOrigins.push("http://127.0.0.1:3000");
+  }
+
+  if (!origin || !allowedOrigins.includes(origin)) {
     throw new KnowledgeError(403, "Invalid request origin.");
   }
 }

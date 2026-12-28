@@ -145,9 +145,27 @@ export default function KnowledgeClient({ agents, initialDocuments }: { agents: 
             <UploadCloud className="mx-auto text-[#6750e8]" size={30} aria-hidden="true" />
             <label htmlFor="document-file" className="mt-3 block text-sm font-semibold">Choose a business document</label>
             <p className="mt-1 text-xs text-slate-600">PDF, DOCX or UTF-8 TXT · maximum 4 MB</p>
-            <input ref={fileInput} id="document-file" type="file" accept=".pdf,.docx,.txt" required disabled={busy !== null}
-              className="mx-auto mt-4 block w-full max-w-md text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-[#edeaff] file:px-3 file:py-2 file:font-semibold file:text-[#5942d5]"
-              onChange={(e) => { setFile(e.target.files?.[0] ?? null); setNotice(null); }} />
+            <div className="mx-auto mt-4 flex w-full max-w-md items-center justify-center gap-3">
+              <input
+                ref={fileInput}
+                id="document-file"
+                type="file"
+                accept=".pdf,.docx,.txt"
+                required
+                disabled={busy !== null}
+                className="peer sr-only"
+                onChange={(e) => { setFile(e.target.files?.[0] ?? null); setNotice(null); }}
+              />
+              <label
+                htmlFor="document-file"
+                className="shrink-0 cursor-pointer rounded-lg bg-[#edeaff] px-3 py-2 text-sm font-semibold text-[#5942d5] peer-focus-visible:ring-2 peer-focus-visible:ring-[#6750e8] peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+              >
+                Choose
+              </label>
+              <span className="min-w-0 break-all text-left text-sm text-slate-700">
+                {file ? file.name : "No file chosen"}
+              </span>
+            </div>
             <button className={button + " mt-5"} type="submit" disabled={!file || busy !== null}>
               {busy === "upload" ? "Uploading and extracting…" : "Upload document"}
             </button>

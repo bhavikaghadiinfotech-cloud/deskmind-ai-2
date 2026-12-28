@@ -103,6 +103,7 @@ export async function POST(request: Request) {
     // Validate request origin
    // Validate request origin
 // Validate request origin
+// Validate request origin
 const origin = request.headers.get("origin");
 
 const allowedOrigins = [

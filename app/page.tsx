@@ -80,7 +80,7 @@ export default function Home() {
               Log in
             </Link>
             <Link
-              href="/register"
+              href="/signup"
               className="bg-[#6750e8] px-5 py-3 rounded-lg"
             >
               Get started
@@ -104,7 +104,7 @@ export default function Home() {
 
             <div className="flex flex-wrap gap-3 mt-8">
               <Link
-                href="/register"
+                href="/signup"
                 className="flex items-center gap-2 bg-[#6750e8] hover:bg-[#5942d5] px-6 py-4 rounded-lg font-semibold text-sm"
               >
                 <ArrowRight size={18} /> Create my AI agent
@@ -288,7 +288,7 @@ export default function Home() {
         </div>
 
         <Link
-          href="/register"
+          href="/signup"
           className="inline-flex items-center gap-2 bg-[#6750e8] text-white rounded-lg px-8 py-4 text-sm font-semibold"
         >
           <ArrowRight size={18} /> Start building free
@@ -327,7 +327,7 @@ export default function Home() {
               </div>
 
               <Link
-                href="/register"
+                href="/signup"
                 className={`block text-center rounded-lg mt-8 py-3 font-semibold text-sm ${plan.name === "Starter" ? "bg-[#6750e8] text-white" : "border border-gray-200"}`}
               >
                 Get started

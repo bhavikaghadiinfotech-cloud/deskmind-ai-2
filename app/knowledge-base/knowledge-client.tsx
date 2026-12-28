@@ -142,10 +142,31 @@ export default function KnowledgeClient({ agents, initialDocuments }: { agents: 
         <h2 id="upload-heading" className="text-lg font-bold">Upload document</h2>
         <form aria-busy={busy !== null} onSubmit={upload} className="mt-4">
           <div className="rounded-xl border-2 border-dashed border-slate-200 bg-slate-50 p-5 text-center sm:p-8">
-            <UploadCloud className="mx-auto text-[#6750e8]" size={30} aria-hidden="true" />
-            <label htmlFor="document-file" className="mt-3 block text-sm font-semibold">Choose a business document</label>
-            <p className="mt-1 text-xs text-slate-600">PDF, DOCX or UTF-8 TXT · maximum 4 MB</p>
-  
+            <button
+              type="button"
+              onClick={() => fileInput.current?.click()}
+              disabled={busy !== null}
+              aria-label="Select document"
+              aria-describedby="document-file-info"
+              title="Select document"
+              className="mx-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-[#6750e8] hover:bg-[#edeaff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6750e8] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <UploadCloud size={30} aria-hidden="true" />
+            </button>
+            <p className="mt-3 block text-sm font-semibold">Choose a business document</p>
+            <p id="document-file-info" className="mt-1 text-xs text-slate-600">PDF, DOCX or UTF-8 TXT · maximum 4 MB</p>
+            <input
+              ref={fileInput}
+              id="document-file"
+              type="file"
+              accept=".pdf,.docx,.txt"
+              disabled={busy !== null}
+              className="hidden"
+              onChange={(e) => { setFile(e.target.files?.[0] ?? null); setNotice(null); }}
+            />
+            <div aria-live="polite">
+              {file && <p className="mt-3 break-all text-sm font-medium text-slate-700">{file.name}</p>}
+            </div>
             <button className={button + " mt-5"} type="submit" disabled={!file || busy !== null}>
               {busy === "upload" ? "Uploading and extracting…" : "Upload document"}
             </button>

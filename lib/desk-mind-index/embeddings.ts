@@ -6,15 +6,31 @@ import {
 
 type EmbeddingPurpose = "document" | "query";
 
-const OLLAMA_EMBED_URL =
-  "http://127.0.0.1:11434/api/embed";
-
 const BATCH_SIZE = 8;
+
+function getOllamaEmbedUrl(): string {
+  const baseUrl =
+    process.env.OLLAMA_BASE_URL?.trim() ||
+    (process.env.NODE_ENV === "development"
+      ? "http://127.0.0.1:11434"
+      : "");
+
+  if (!baseUrl) {
+    throw new IndexError(
+      503,
+      "OLLAMA_BASE_URL is not configured on the server."
+    );
+  }
+
+  return `${baseUrl.replace(/\/+$/, "")}/api/embed`;
+}
 
 export async function embedTexts(
   texts: string[],
   purpose: EmbeddingPurpose
 ): Promise<number[][]> {
+
+  const OLLAMA_EMBED_URL = getOllamaEmbedUrl();
 
   const prefix =
     purpose === "document"
@@ -57,7 +73,7 @@ export async function embedTexts(
     } catch {
       throw new IndexError(
         503,
-        "Local Ollama is unavailable or timed out. Start Ollama and try again."
+        "Ollama server is unavailable or timed out. Check the server connection."
       );
     }
 
@@ -65,14 +81,14 @@ export async function embedTexts(
       if (response.status === 404) {
         throw new IndexError(
           503,
-          "Embedding model missing. Run: ollama pull " +
+          "Embedding model missing on the Ollama server: " +
             EMBEDDING_MODEL
         );
       }
 
       throw new IndexError(
         502,
-        "Local embedding request failed."
+        "Ollama embedding request failed."
       );
     }
 
@@ -89,7 +105,7 @@ export async function embedTexts(
     ) {
       throw new IndexError(
         502,
-        "Invalid local embedding response."
+        "Invalid Ollama embedding response."
       );
     }
 

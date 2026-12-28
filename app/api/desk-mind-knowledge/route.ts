@@ -18,8 +18,13 @@ function failure(error: unknown) {
   return json({ error: "Request failed. Check the database and storage setup, then try again." }, 500);
 }
 function requireSameOrigin(request: Request) {
-  // Browser mutation requests from the local application must be same-origin.
-  if (request.headers.get("origin") !== new URL(request.url).origin) {
+  const origin = request.headers.get("origin");
+
+  const allowedOrigin =
+    process.env.DESKMIND_APP_ORIGIN?.trim() ||
+    "http://localhost:3000";
+
+  if (!origin || origin !== allowedOrigin) {
     throw new KnowledgeError(403, "Invalid request origin.");
   }
 }

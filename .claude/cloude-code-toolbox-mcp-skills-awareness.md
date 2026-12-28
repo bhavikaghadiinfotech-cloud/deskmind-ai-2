@@ -1,6 +1,6 @@
 # Claude Code ToolBox — MCP & Skills awareness
 
-_Generated: 2026-12-25T06:23:12.820Z_
+_Generated: 2026-12-28T05:27:30.004Z_
 
 ## How to use this report
 
@@ -13,9 +13,9 @@ _Generated: 2026-12-25T06:23:12.820Z_
 
 ## MCP — workspace
 
-Workspace `mcp.json` _(folder: deskmind-ai)_
+Workspace `mcp.json` _(folder: deskmind-ai-latest)_
 
-- **e:\deskmind-ai\.mcp.json** — _File missing_
+- **e:\deskmind-ai-latest\.mcp.json** — _File missing_
 
 _No active workspace servers in mcp.json._
 

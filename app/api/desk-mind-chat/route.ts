@@ -101,9 +101,16 @@ export async function POST(request: Request) {
 
   try {
     // Validate request origin
-    if (request.headers.get("origin") !== new URL(request.url).origin) {
-      throw new ChatError(403, "Invalid request origin.");
-    }
+   // Validate request origin
+const origin = request.headers.get("origin");
+
+const allowedOrigin =
+  process.env.DESKMIND_APP_ORIGIN?.trim() ||
+  "http://localhost:3000";
+
+if (!origin || origin !== allowedOrigin) {
+  throw new ChatError(403, "Invalid request origin.");
+}
 
     // Authentication
     const supabase = await createAgentServerClient();
